@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Made.fr - European Open Source Innovation Hub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0a2a4a 0%, #1a3a5d 50%, #1a2a4d 100%);
+            color: #f0f0f0;
+            line-height: 1.6;
+        }
+
+        header {
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 102, 204, 0.3);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: #0066cc;
+            text-decoration: none;
+        }
+
+        .logo-sub {
+            font-size: 11px;
+            color: #888;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        nav {
+            display: flex;
+            gap: 32px;
+        }
+
+        nav a {
+            color: #0066cc;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #33ccff;
+        }
+
+        .hero {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 900;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #0066cc 0%, #33ccff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: #ccc;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            margin: 60px auto;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 30px;
+            color: #33ccff;
+            border-bottom: 2px solid rgba(0, 102, 204, 0.3);
+            padding-bottom: 15px;
+        }
+
+        /* RSS FEED SECTION */
+        .rss-container {
+            background: linear-gradient(135deg, rgba(0, 102, 204, 0.1) 0%, rgba(51, 204, 255, 0.05) 100%);
+            border: 1px solid rgba(0, 102, 204, 0.3);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 30px;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .feed-item {
+            background: rgba(10, 14, 39, 0.6);
+            border-left: 3px solid #0066cc;
+            padding: 16px;
+            margin-bottom: 16px;
+            border-radius: 6px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .feed-item:hover {
+            background: rgba(10, 14, 39, 0.8);
+            border-left-color: #33ccff;
+            transform: translateX(4px);
+        }
+
+        .feed-item-source {
+            font-size: 11px;
+            color: #0066cc;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            letter-spacing: 1px;
+        }
+
+        .feed-item-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #f0f0f0;
+            margin-bottom: 6px;
+            line-height: 1.4;
+        }
+
+        .feed-item-date {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .feed-placeholder {
+            text-align: center;
+            padding: 40px 20px;
+            color: #888;
+        }
+
+        .feed-loading {
+            text-align: center;
+            padding: 20px;
+            color: #0066cc;
+            font-weight: 600;
+        }
+
+        /* INNOVATIONS GRID */
+        .innovations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .innovation-card {
+            background: linear-gradient(135deg, rgba(0, 102, 204, 0.1) 0%, rgba(51, 204, 255, 0.05) 100%);
+            border: 1px solid rgba(0, 102, 204, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .innovation-card:hover {
+            border-color: rgba(51, 204, 255, 0.6);
+            background: linear-gradient(135deg, rgba(0, 102, 204, 0.2) 0%, rgba(51, 204, 255, 0.1) 100%);
+            transform: translateY(-6px);
+            box-shadow: 0 12px 40px rgba(0, 102, 204, 0.2);
+        }
+
+        .innovation-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .innovation-icon {
+            font-size: 32px;
+        }
+
+        .innovation-name {
+            font-size: 18px;
+            font-weight: 800;
+            color: #33ccff;
+        }
+
+        .innovation-category {
+            font-size: 11px;
+            color: #0066cc;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .innovation-desc {
+            font-size: 13px;
+            color: #bbb;
+            margin-bottom: 14px;
+            flex-grow: 1;
+            line-height: 1.5;
+        }
+
+        .innovation-links {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .innovation-link {
+            font-size: 12px;
+            padding: 6px 12px;
+            background: rgba(0, 102, 204, 0.2);
+            color: #0066cc;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 1px solid rgba(0, 102, 204, 0.3);
+        }
+
+        .innovation-link:hover {
+            background: rgba(0, 102, 204, 0.3);
+            color: #33ccff;
+            border-color: #33ccff;
+        }
+
+        /* AMBASSADOR SLOT */
+        .ambassador-slot {
+            background: linear-gradient(135deg, rgba(0, 102, 204, 0.15) 0%, rgba(51, 204, 255, 0.08) 100%);
+            border: 2px dashed rgba(0, 102, 204, 0.4);
+            border-radius: 12px;
+            padding: 40px 30px;
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .ambassador-slot h3 {
+            font-size: 22px;
+            font-weight: 800;
+            color: #33ccff;
+            margin-bottom: 12px;
+        }
+
+        .ambassador-slot p {
+            font-size: 14px;
+            color: #ccc;
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        .ambassador-benefits {
+            text-align: left;
+            display: inline-block;
+            font-size: 13px;
+            color: #bbb;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .ambassador-benefits li {
+            list-style: none;
+            margin-bottom: 6px;
+        }
+
+        .ambassador-benefits li:before {
+            content: "✨ ";
+            color: #0066cc;
+            font-weight: 600;
+        }
+
+        .ambassador-btn {
+            display: inline-block;
+            padding: 12px 32px;
+            background: #0066cc;
+            color: white;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+            transition: all 0.3s;
+        }
+
+        .ambassador-btn:hover {
+            background: #0052a3;
+            transform: translateY(-2px);
+        }
+
+        /* CATEGORIES */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin: 30px 0;
+        }
+
+        .category-badge {
+            background: rgba(0, 102, 204, 0.1);
+            border: 1px solid rgba(0, 102, 204, 0.3);
+            color: #0066cc;
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .category-badge:hover {
+            background: rgba(0, 102, 204, 0.2);
+            border-color: #33ccff;
+            color: #33ccff;
+        }
+
+        /* FOOTER */
+        footer {
+            max-width: 1400px;
+            margin: 80px auto 0;
+            padding: 40px 20px;
+            border-top: 1px solid rgba(0, 102, 204, 0.3);
+            text-align: center;
+        }
+
+        .footer-content {
+            color: #888;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .footer-content strong {
+            color: #0066cc;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            nav {
+                gap: 16px;
+                font-size: 12px;
+            }
+
+            .innovations-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .rss-container {
+                max-height: 400px;
+            }
+
+            .section-title {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-content">
+        <div>
+            <div class="logo">Made.fr</div>
+            <div class="logo-sub">Marketplace of European Digital Innovation</div>
+        </div>
+        <nav>
+            <a href="#feed">Live Feed</a>
+            <a href="#innovations">Innovations</a>
+            <a href="#ambassadors">Ambassadors</a>
+        </nav>
+    </div>
+</header>
+
+<div class="hero">
+    <h1>🇪🇺 European Open Source Innovation Hub</h1>
+    <p>Discover, promote & amplify French & European digital sovereignty projects. RSS feeds + marketplace + ambassador network for reindustrialization.</p>
+</div>
+
+<div class="container">
+
+    <!-- LIVE RSS FEED SECTION -->
+    <div class="section" id="feed">
+        <h2 class="section-title">📰 Live Feed - FR/EU Innovation</h2>
+        <div class="rss-container" id="rss-feed">
+            <div class="feed-loading">Loading live feeds...</div>
+        </div>
+    </div>
+
+    <!-- FEATURED INNOVATIONS -->
+    <div class="section" id="innovations">
+        <h2 class="section-title">🏆 Featured Innovations - Open Source FR/EU</h2>
+        
+        <div class="innovations-grid">
+            <div class="innovation-card">
+                <div class="innovation-header">
+                    <span class="innovation-icon">☁️</span>
+                    <div class="innovation-name">NeoNephos</div>
+                </div>
+                <div class="innovation-category">Infrastructure & Cloud</div>
+                <p class="innovation-desc">Cloud-edge continuum European infrastructure. Linux Foundation Europe project for sovereign, production-grade cloud computing.</p>
+                <div class="innovation-links">
+                    <a href="https://linuxfoundation.eu" target="_blank" class="innovation-link">Learn</a>
+                    <a href="https://github.com" target="_blank" class="innovation-link">GitHub</a>
+                </div>
+            </div>
+
+            <div class="innovation-card">
+                <div class="innovation-header">
+                    <span class="innovation-icon">📊</span>
+                    <div class="innovation-name">Gaia-X</div>
+                </div>
+                <div class="innovation-category">Data Sovereignty</div>
+                <p class="innovation-desc">European data spaces initiative. €3B invested. Building sovereign, federated data infrastructure across Europe.</p>
+                <div class="innovation-links">
+                    <a href="https://www.gaia-x.eu" target="_blank" class="innovation-link">Learn</a>
+                </div>
+            </div>
+
+            <div class="innovation-card">
+                <div class="innovation-header">
+                    <span class="innovation-icon">🛡️</span>
+                    <div class="innovation-name">OpenSSF</div>
+                </div>
+                <div class="innovation-category">Security & Standards</div>
+                <p class="innovation-desc">Open Source Security Foundation. Critical security standards, SLSA v1.0, supply chain protection for European open source.</p>
+                <div class="innovation-links">
+                    <a href="https://openssf.org" target="_blank" class="innovation-link">Learn</a>
+                </div>
+            </div>
+
+            <div class="innovation-card">
+                <div class="innovation-header">
+                    <span class="innovation-icon">📡</span>
+                    <div class="innovation-name">Sylva</div>
+                </div>
+                <div class="innovation-category">Telco & 5G</div>
+                <p class="innovation-desc">Production-grade telco cloud stack. 5G-ready, edge-optimized. Linux Foundation Europe flagship for telecoms sovereignty.</p>
+                <div class="innovation-links">
+                    <a href="https://sylvaproject.org" target="_blank" class="innovation-link">Learn</a>
+                </div>
+            </div>
+
+            <div class="innovation-card">
+                <div class="innovation-header">
+                    <span class="innovation-icon">🔌</span>
+                    <div class="innovation-name">CAMARA APIs</div>
+                </div>
+                <div class="innovation-category">Telecommunications</div>
+                <p class="innovation-desc">GSMA Open Gateway initiative. 50+ operators, standardized telecom APIs. Breaking carrier silos for European interop.</p>
+                <div class="innovation-links">
+                    <a href="https://camaraproject.org" target="_blank" class="innovation-link">Learn</a>
+                </div>
+            </div>
+
+            <div class="innovation-card">
+                <div class="innovation-header">
+                    <span class="innovation-icon">🇪🇺</span>
+                    <div class="innovation-name">EuroStack</div>
+                </div>
+                <div class="innovation-category">Sovereign Stack</div>
+                <p class="innovation-desc">Initiative for European digital autonomy. 200+ members. Strategy document for escaping GAFAM dependency.</p>
+                <div class="innovation-links">
+                    <a href="https://eurostack.digital" target="_blank" class="innovation-link">Learn</a>
+                </div>
+            </div>
+
+            <div class="innovation-card">
+                <div class="innovation-header">
+                    <span class="innovation-icon">🐧</span>
+                    <div class="innovation-name">Linux & RENATER</div>
+                </div>
+                <div class="innovation-category">Infrastructure</div>
+                <p class="innovation-desc">French research network. SourceSup ecosystem. Foundation for European academic & innovation infrastructure.</p>
+                <div class="innovation-links">
+                    <a href="https://www.renater.fr" target="_blank" class="innovation-link">Learn</a>
+                </div>
+            </div>
+
+            <div class="innovation-card">
+                <div class="innovation-header">
+                    <span class="innovation-icon">🤝</span>
+                    <div class="innovation-name">TOSIT</div>
+                </div>
+                <div class="innovation-category">Collective Action</div>
+                <p class="innovation-desc">Toile Ouverte de Souveraineté IT. Large enterprise consortium. Mutualization of open source strategy for France.</p>
+                <div class="innovation-links">
+                    <a href="https://cnll.fr" target="_blank" class="innovation-link">Learn</a>
+                </div>
+            </div>
+
+            <div class="innovation-card">
+                <div class="innovation-header">
+                    <span class="innovation-icon">📧</span>
+                    <div class="innovation-name">Sympa</div>
+                </div>
+                <div class="innovation-category">Collaboration</div>
+                <p class="innovation-desc">Mailing list & collaboration server. French-made. Open source foundation for European community infrastructure.</p>
+                <div class="innovation-links">
+                    <a href="https://www.sympa.org" target="_blank" class="innovation-link">Learn</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AMBASSADOR/ADVERTISING SLOT -->
+    <div class="section" id="ambassadors">
+        <div class="ambassador-slot">
+            <h3>🎖️ Your Innovation Here?</h3>
+            <p><strong>Are you building a French or European open source innovation?</strong><br>
+            Become a Made.fr Ambassador and showcase your project to the ecosystem.</p>
+            
+            <ul class="ambassador-benefits">
+                <li>Visibility in our hub & network</li>
+                <li>Access to decision-makers & investors</li>
+                <li>International representation support</li>
+                <li>Co-marketing opportunities</li>
+                <li>Reindustrialization initiatives</li>
+            </ul>
+            
+            <a href="mailto:hello@made.fr?subject=Ambassador%20Application" class="ambassador-btn">
+                ✉️ Become an Ambassador
+            </a>
+        </div>
+    </div>
+
+    <!-- CATEGORIES -->
+    <div class="section">
+        <h2 class="section-title">🔍 Browse by Category</h2>
+        <div class="categories-grid">
+            <div class="category-badge">🔒 Infrastructure</div>
+            <div class="category-badge">📡 Telecom</div>
+            <div class="category-badge">🛡️ Security</div>
+            <div class="category-badge">🧠 Data & AI</div>
+            <div class="category-badge">🎓 Education</div>
+            <div class="category-badge">🏭 Industry 4.0</div>
+            <div class="category-badge">🌍 Sovereignty</div>
+            <div class="category-badge">🤝 Collaboration</div>
+        </div>
+    </div>
+
+</div>
+
+<!-- PARTNERS SECTION - FULL BANNER -->
+<div class="partners-section" id="partners">
+    <div class="partners-banner-container">
+        <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/841d35a7-3e8c-4412-a3aa-ade7f8963491" alt="Made.fr - World Impact Summit 2026 - Paris&Co, Station F, CCI Paris" class="partners-banner-image">
+    </div>
+</div>
+
+<style>
+.partners-section {
+    margin: 100px 0 0 0;
+    padding: 0;
+    width: 100%;
+}
+
+.partners-banner-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    overflow: hidden;
+    box-shadow: none;
+    background: #000;
+}
+
+.partners-banner-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    max-width: 100%;
+    object-fit: cover;
+    border-radius: 0;
+}
+
+@media (max-width: 768px) {
+    .partners-section {
+        margin: 80px 0 0 0;
+    }
+    
+    .partners-banner-image {
+        object-fit: cover;
+    }
+}
+</style>
+
+<footer>
+    <div class="footer-content">
+        <strong>Made.fr</strong> – European Open Source Innovation Marketplace<br>
+        Promoting French & European digital sovereignty through open source & reindustrialization<br>
+        © 2025 Made.fr – Part of CircularOS.eu ecosystem
+    </div>
+</footer>
+
+<script>
+// Mock RSS Feed Data (Replace with actual RSS parsing in production)
+const mockFeeds = [
+    {
+        source: "OpenSSF",
+        title: "OpenSSF Announces SLSA v1.0 - Supply Chain Security",
+        date: "Dec 15, 2025"
+    },
+    {
+        source: "NeoNephos",
+        title: "NeoNephos Foundation Joins Linux Foundation Europe",
+        date: "Dec 14, 2025"
+    },
+    {
+        source: "EuroStack",
+        title: "200+ European Companies Join Sovereign Cloud Initiative",
+        date: "Dec 13, 2025"
+    },
+    {
+        source: "Sylva",
+        title: "Telco Cloud Stack Reaches 5G Production Readiness",
+        date: "Dec 12, 2025"
+    },
+    {
+        source: "CAMARA",
+        title: "50 Global Operators Adopt Standardized Telecom APIs",
+        date: "Dec 11, 2025"
+    },
+    {
+        source: "Gaia-X",
+        title: "European Data Spaces Framework Updated - Interop Improved",
+        date: "Dec 10, 2025"
+    },
+    {
+        source: "RENATER",
+        title: "French Research Network Expands Infrastructure Capacity",
+        date: "Dec 9, 2025"
+    },
+    {
+        source: "Linux Foundation EU",
+        title: "Digital Decade Strategy: Europe's Path to Tech Independence",
+        date: "Dec 8, 2025"
+    }
+];
+
+function loadFeeds() {
+    const feedContainer = document.getElementById('rss-feed');
+    feedContainer.innerHTML = '';
+    
+    mockFeeds.forEach(feed => {
+        const feedItem = document.createElement('div');
+        feedItem.className = 'feed-item';
+        feedItem.innerHTML = `
+            <div class="feed-item-source">${feed.source}</div>
+            <div class="feed-item-title">${feed.title}</div>
+            <div class="feed-item-date">📅 ${feed.date}</div>
+        `;
+        feedContainer.appendChild(feedItem);
+    });
+}
+
+// Load feeds on page load
+window.addEventListener('load', loadFeeds);
+
+// Smooth scroll for navigation
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            target.scrollIntoView({ behavior: 'smooth' });
+        }
+    });
+});
+</script>
+
+</body>
+</html>
